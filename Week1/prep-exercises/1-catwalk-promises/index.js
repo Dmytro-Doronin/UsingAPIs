@@ -45,11 +45,14 @@ async function catWalk() {
   const centerPos = (window.innerWidth - img.width) / 2;
   const stopPos = window.innerWidth - img.width;
 
-  while (true) {
-      await walk(img, startPos, centerPos)
-      await dance(img)
-      await walk(img, centerPos, stopPos)
-  }
+  catDanceLoop(img, startPos, centerPos, stopPos)
+}
+
+async function catDanceLoop(img, startPos, centerPos, stopPos) {
+  await walk(img, startPos, centerPos)
+  await dance(img)
+  await walk(img, centerPos, stopPos)
+  await catDanceLoop(img, startPos, centerPos, stopPos)
 }
 
 window.addEventListener('load', catWalk);
